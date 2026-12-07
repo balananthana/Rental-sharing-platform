@@ -1,0 +1,121 @@
+{
+  "planHash": "4ba22b2080d07afc37f26ba9cc56ff97ff38292e430bb7bd5e761d3f03de4aac",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-05T17:02:46.6227545Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 16405,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "server-health-route",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 636
+      },
+      {
+        "name": "public-products-route",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 410
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E rental-sharing-platform@1.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 C:/Users/M.M/OneDrive/Desktop/rental sharing platform\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  5 passed (5)\r\n   Start at  22:32:43\r\n   Duration  2.20s (import 91%, transform 7%, tests 2%, worker 1%)\r\n\r\n",
+        "durationMs": 6254,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 5,
+          "testsPassed": 5,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\Users\\M.M\\OneDrive\\Desktop\\rental sharing platform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "devServer",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "start"
+        ],
+        "cwd": "C:\\Users\\M.M\\OneDrive\\Desktop\\rental sharing platform",
+        "env": {
+          "PORT": "3000"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "server-health-route",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "-e",
+          "fetch(\u0027http://127.0.0.1:3000/api/health\u0027).then(async response =\u003E { const body = await response.json(); if (response.status !== 200 || body.status !== \u0027ok\u0027 || body.database !== \u0027connected\u0027) process.exitCode = 1; }).catch(() =\u003E { process.exitCode = 1; });"
+        ],
+        "cwd": "C:\\Users\\M.M\\OneDrive\\Desktop\\rental sharing platform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "public-products-route",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "-e",
+          "fetch(\u0027http://127.0.0.1:3000/api/products\u0027).then(async response =\u003E { const body = await response.json(); if (response.status !== 200 || !Array.isArray(body.products)) process.exitCode = 1; }).catch(() =\u003E { process.exitCode = 1; });"
+        ],
+        "cwd": "C:\\Users\\M.M\\OneDrive\\Desktop\\rental sharing platform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\M.M\\OneDrive\\Desktop\\rental sharing platform",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

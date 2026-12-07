@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-05T16:50:00Z",
+  "generatedOnPlatform": "win32",
+  "projectType": "server",
+  "devServer": {
+    "command": "npm",
+    "args": ["start"],
+    "env": {
+      "PORT": "3000"
+    },
+    "url": "http://localhost:3000/api/health",
+    "readyTimeoutSeconds": 120
+  },
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["ci"],
+      "timeoutSeconds": 600
+    }
+  ],
+  "assertions": [
+    {
+      "name": "server-health-route",
+      "kind": "process",
+      "command": "node",
+      "args": [
+        "-e",
+        "fetch('http://127.0.0.1:3000/api/health').then(async response => { const body = await response.json(); if (response.status !== 200 || body.status !== 'ok' || body.database !== 'connected') process.exitCode = 1; }).catch(() => { process.exitCode = 1; });"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 30
+    },
+    {
+      "name": "public-products-route",
+      "kind": "process",
+      "command": "node",
+      "args": [
+        "-e",
+        "fetch('http://127.0.0.1:3000/api/products').then(async response => { const body = await response.json(); if (response.status !== 200 || !Array.isArray(body.products)) process.exitCode = 1; }).catch(() => { process.exitCode = 1; });"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 30
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    }
+  ]
+}
